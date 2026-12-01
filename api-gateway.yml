@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+ cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: LOGIN
+              uri: lb://LOGIN
+              predicates:
+                - Path=/twitter/login,/twitter/login/**
+
+            - id: REGISTER
+              uri: lb://REGISTER
+              predicates:
+                - Path=/twitter,/twitter/register,/twitter/register/**
